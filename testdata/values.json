@@ -1,0 +1,73 @@
+{
+  "basic": [
+    {
+      "name": "empty account",
+      "codeSize": 0,
+      "nonce": 0,
+      "balance": "0",
+      "want": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "distinct bytes in every field",
+      "codeSize": 3735928559,
+      "nonce": 72623859790382856,
+      "balance": "1339673755198158349044581307228491536",
+      "want": "00000000deadbeef01020304050607080102030405060708090a0b0c0d0e0f10"
+    },
+    {
+      "name": "every field at its maximum",
+      "codeSize": 4294967295,
+      "nonce": 18446744073709551615,
+      "balance": "340282366920938463463374607431768211455",
+      "want": "00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "name": "code_size occupies offsets 4..7 only",
+      "codeSize": 1,
+      "nonce": 0,
+      "balance": "0",
+      "want": "0000000000000001000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "nonce occupies offsets 8..15 only",
+      "codeSize": 0,
+      "nonce": 1,
+      "balance": "0",
+      "want": "0000000000000000000000000000000100000000000000000000000000000000"
+    },
+    {
+      "name": "balance occupies offsets 16..31 only",
+      "codeSize": 0,
+      "nonce": 0,
+      "balance": "1",
+      "want": "0000000000000000000000000000000000000000000000000000000000000001"
+    }
+  ],
+  "storage": [
+    {
+      "name": "absent value is 32 zero bytes",
+      "value": "",
+      "want": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "one byte is left-padded",
+      "value": "05",
+      "want": "0000000000000000000000000000000000000000000000000000000000000005"
+    },
+    {
+      "name": "short value keeps its byte order",
+      "value": "0102",
+      "want": "0000000000000000000000000000000000000000000000000000000000000102"
+    },
+    {
+      "name": "full-width value passes through",
+      "value": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+      "want": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+    },
+    {
+      "name": "leading zero byte is preserved",
+      "value": "0002030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+      "want": "0002030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+    }
+  ]
+}
